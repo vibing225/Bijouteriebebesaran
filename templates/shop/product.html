@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% load static shop_extras %}
+
+{% block title %}{{ product.name }} — {{ STORE.name }}{% endblock %}
+{% block description %}{{ product.description|truncatechars:150 }}{% endblock %}
+
+{% block content %}
+<div class="wrap">
+  <nav class="crumbs" style="justify-content:flex-start;padding-top:28px" aria-label="Fil d’Ariane">
+    <a href="{% url 'shop:home' %}">Accueil</a><span>/</span><a href="{{ product.category.get_absolute_url }}">{{ product.category.name }}</a><span>/</span>{{ product.name }}
+  </nav>
+
+  <div class="product">
+    {% if not product.image %}
+    <div class="gallery gallery-3d">
+      <div class="thumbs views" role="group" aria-label="Angle de vue">
+        <button type="button" class="active" data-view="front">Face</button>
+        <button type="button" data-view="side">Profil</button>
+        <button type="button" data-view="top">Dessus</button>
+      </div>
+      <div class="media tone-{{ product.tone }}" data-jewel3d="viewer" data-art="{{ product.art }}" data-metal="{{ product.metal }}" data-carat="{{ product.carat }}">
+        <img src="{{ product.image_url }}" alt="{{ product.name }}">
+        <span class="media-hint"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg>Glissez pour tourner · 360°</span>
+      </div>
+    </div>
+    {% else %}
+    <div class="gallery single">
+      <div class="media tone-{{ product.tone }}">
+        <img src="{{ product.image_url }}" alt="{{ product.name }}" {% if product.image %}class="photo"{% endif %}>
+      </div>
+    </div>
+    {% endif %}
+
+    <div class="p-info">
+      <span class="eyebrow">{{ product.category.name }} · Réf. {{ product.reference }}</span>
+      <h1>{{ product.name }}</h1>
+      <div class="p-price">{{ product.price|gnf }}{% if product.compare_at_price %}<s>{{ product.compare_at_price|gnf }}</s>{% endif %}</div>
+      <p class="p-desc">{{ product.description }}</p>
+
+      <dl class="p-attrs">
+        <div><dt>Titre</dt><dd style="margin:0">{{ product.get_carat_display }}</dd></div>
+        <div><dt>Métal</dt><dd style="margin:0">{{ product.get_metal_display }}</dd></div>
+        <div><dt>Pierres</dt><dd style="margin:0">{{ product.stones|default:"Or uniquement" }}</dd></div>
+        <div><dt>Poids</dt><dd style="margin:0">{% if product.weight %}{{ product.weight|floatformat:2 }} g{% else %}—{% endif %}</dd></div>
+      </dl>
+
+      {% if product.in_stock %}
+      <form class="buy" action="{% url 'cart:add' product.id %}" method="post">
+        {% csrf_token %}
+        <div class="qty">
+          <button type="button" data-step="-1" aria-label="Moins">−</button>
+          <input type="number" name="quantity" value="1" min="1" max="{{ product.stock }}" aria-label="Quantité">
+          <button type="button" data-step="1" aria-label="Plus">+</button>
+        </div>
+        <button class="btn btn-gold">Ajouter au panier <span class="arrow">→</span></button>
+      </form>
+      <p class="stock">En stock · prête à être livrée sous 48 h à Conakry</p>
+      {% else %}
+      <p class="stock" style="color:var(--danger)">Pièce vendue — contactez-nous pour une commande spéciale</p>
+      {% endif %}
+
+      {% whatsapp_link STORE.whatsapp "Bonjour Bébé Saran, je suis intéressée par : "|add:product.name|add:" (réf. "|add:product.reference|add:")" as wa %}
+      <a href="{{ wa }}" target="_blank" rel="noopener" class="btn btn-outline btn-block wa">
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg>
+        Commander sur WhatsApp
+      </a>
+
+      <div class="assure">
+        <div><b>Certifié</b>Authenticité</div>
+        <div><b>Offerte</b>Livraison</div>
+        <div><b>Écrin</b>Cadeau</div>
+      </div>
+
+      <div class="accordion">
+        <details open><summary>Détails de la pièce</summary><p>{{ product.description }} Provenance : {{ product.origin|default:"—" }}. Chaque pièce est contrôlée et poinçonnée.</p></details>
+        <details><summary>Livraison &amp; retrait</summary><p>Livraison offerte et sécurisée à Conakry sous 48 h, ou retrait gratuit dans l’une de nos deux boutiques. Pour l’intérieur du pays, contactez-nous.</p></details>
+        <details><summary>Paiement</summary><p>Orange Money, MTN Mobile Money, carte bancaire ou paiement en boutique. Facilités de paiement possibles pour les parures de mariage.</p></details>
+        <details><summary>Entretien</summary><p>Rangez vos bijoux séparément dans leur écrin, évitez parfums et produits chimiques. Nettoyage offert en boutique.</p></details>
+      </div>
+    </div>
+  </div>
+
+  {% if related %}
+  <section style="padding-bottom:120px">
+    <div class="section-head">
+      <div><span class="eyebrow">Dans le même esprit</span><h2 class="h2">Vous aimerez <em>aussi</em></h2></div>
+    </div>
+    <div class="grid">{% for product in related %}{% include "partials/product_card.html" %}{% endfor %}</div>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

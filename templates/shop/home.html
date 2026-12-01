@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% load static shop_extras %}
+
+{% block content %}
+<!-- HÉROS -->
+<section class="hero">
+  <div class="hero-stage" data-jewel3d="hero" data-art="ring" data-metal="yellow" data-carat="18" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">Haute Joaillerie · Conakry</span>
+      <h1 class="display">L’or qui<br>raconte <em class="gold-text">votre histoire</em></h1>
+      <p class="lead">Parures de mariage, diamants et or 18 à 24 carats, sélectionnés à Dubaï et façonnés pour les femmes qui marquent les esprits.</p>
+      <div class="hero-actions">
+        <a href="{% url 'shop:catalogue' %}" class="btn btn-gold">Découvrir les collections <span class="arrow">→</span></a>
+        <a href="{% url 'shop:founder' %}" class="btn btn-light">Rencontrer Saran</a>
+      </div>
+      <div class="hero-meta">
+        <div><b>24K</b>Or pur</div>
+        <div><b>2</b>Boutiques à Conakry</div>
+        <div><b>100%</b>Certifié</div>
+      </div>
+    </div>
+    <div class="hero-art" data-tilt>
+      <div class="jewel-stage" aria-hidden="true">
+        <span class="stage-ring"></span>
+        <span class="stage-reflection"></span>
+      </div>
+      <img src="{% static 'img/jewels/set.svg' %}" alt="Parure en or et diamants">
+      {% with f=featured.0 %}{% if f %}
+      <a href="{{ f.get_absolute_url }}" class="hero-tag">
+        <small>Pièce signature</small>
+        <strong>{{ f.name }}</strong>
+        <span>{{ f.price|gnf }}</span>
+      </a>
+      {% endif %}{% endwith %}
+    </div>
+  </div>
+</section>
+
+<!-- 1. UNIVERS : entrer dans la boutique -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">Nos univers</span>
+        <h2 class="h2">Trouvez la pièce <em>qui vous ressemble</em></h2>
+      </div>
+      <a href="{% url 'shop:catalogue' %}" class="link">Toutes les collections →</a>
+    </div>
+    <div class="cat-grid">
+      {% for c in categories %}
+      <a href="{{ c.get_absolute_url }}" class="cat-tile reveal" data-delay="{{ forloop.counter0 }}">
+        <div class="frame"><img src="{{ c.image_url }}" alt="" loading="lazy" {% if not c.image %}data-render="{{ c.art }}" data-metal="yellow" data-carat="18"{% endif %}></div>
+        <h3>{{ c.name }}</h3>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 2. SÉLECTION -->
+<section class="section soft">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">La sélection</span>
+        <h2 class="h2">Pièces <em>d’exception</em></h2>
+      </div>
+      <a href="{% url 'shop:catalogue' %}" class="link">Tout voir →</a>
+    </div>
+    <div class="grid">
+      {% for product in featured %}{% include "partials/product_card.html" %}{% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 3. LA FONDATRICE -->
+<section class="section dark">
+  <div class="wrap teaser">
+    <div class="teaser-portrait reveal">
+      {% if founder.portrait %}<img src="{{ founder.portrait.url }}" alt="Portrait de {{ founder.name }}">
+      {% else %}<span class="monogram" aria-hidden="true">{{ founder.name|first }}</span>{% endif %}
+    </div>
+    <div class="reveal" data-delay="1">
+      <span class="eyebrow">La fondatrice</span>
+      <p class="quote" style="margin:26px 0">« {{ founder.quote }} »</p>
+      <p class="lead">{{ founder.intro }}</p>
+      <a href="{% url 'shop:founder' %}" class="btn btn-gold" style="margin-top:18px">Découvrir son histoire <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 4. NOUS RENDRE VISITE -->
+<section class="visit">
+  <div class="wrap visit-inner reveal">
+    <div>
+      <span class="eyebrow">Nous rendre visite</span>
+      <h2 class="h3" style="margin-top:14px">Deux boutiques à Conakry, et une conseillère sur WhatsApp.</h2>
+    </div>
+    <div class="visit-actions">
+      <a href="{% url 'shop:boutiques' %}" class="btn">Boutiques &amp; contact</a>
+      <a href="https://wa.me/{{ STORE.whatsapp }}" target="_blank" rel="noopener" class="btn btn-outline">WhatsApp</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

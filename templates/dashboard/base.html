@@ -1,0 +1,65 @@
+{% load static %}<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>{% block title %}Tableau de bord{% endblock %} — {{ STORE.name }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+  <link rel="icon" href="{% static 'img/jewels/ring.svg' %}" type="image/svg+xml">
+</head>
+<body class="dash">
+  <aside class="side" id="side">
+    <a href="{% url 'dashboard:overview' %}" class="brand">
+      <span class="brand-mark">Bébé Saran</span>
+      <span class="brand-sub">Tableau de bord</span>
+    </a>
+    <nav class="side-nav">
+      <a href="{% url 'dashboard:overview' %}" class="{% if section == 'overview' %}on{% endif %}">
+        <svg viewBox="0 0 24 24"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-3H4zM14 7h6V4h-6z"/></svg>Vue d’ensemble</a>
+      <a href="{% url 'dashboard:orders' %}" class="{% if section == 'orders' %}on{% endif %}">
+        <svg viewBox="0 0 24 24"><path d="M6 3h12l1 18H5z"/><path d="M9 7a3 3 0 0 0 6 0"/></svg>Commandes
+        {% if open_orders %}<span class="pill">{{ open_orders }}</span>{% endif %}</a>
+      <a href="{% url 'dashboard:products' %}" class="{% if section == 'products' %}on{% endif %}">
+        <svg viewBox="0 0 24 24"><path d="M6 4h12l4 5-10 11L2 9z"/><path d="M2 9h20M9 4l3 16 3-16"/></svg>Bijoux</a>
+      <a href="{% url 'dashboard:categories' %}" class="{% if section == 'categories' %}on{% endif %}">
+        <svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Catégories</a>
+      <a href="{% url 'dashboard:boutiques' %}" class="{% if section == 'boutiques' %}on{% endif %}">
+        <svg viewBox="0 0 24 24"><path d="M3 10l2-6h14l2 6M4 10v10h16V10M3 10h18M10 20v-5h4v5"/></svg>Boutiques</a>
+      <a href="{% url 'dashboard:founder' %}" class="{% if section == 'founder' %}on{% endif %}">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>La fondatrice</a>
+    </nav>
+    <div class="side-foot">
+      <a href="{% url 'shop:home' %}" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>Voir le site</a>
+      <form method="post" action="{% url 'dashboard:logout' %}">{% csrf_token %}
+        <button><svg viewBox="0 0 24 24"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>Déconnexion</button>
+      </form>
+      <p class="who">{{ request.user.get_full_name|default:request.user.username }}</p>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="top">
+      <button class="burger" onclick="document.body.classList.toggle('menu-open')" aria-label="Menu">
+        <svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+      </button>
+      <div>
+        {% block crumbs %}{% endblock %}
+        <h1>{% block heading %}{% endblock %}</h1>
+      </div>
+      <div class="top-actions">{% block actions %}{% endblock %}</div>
+    </header>
+
+    {% if messages %}
+    <div class="flash">{% for m in messages %}<p class="msg {{ m.tags }}">{{ m }}</p>{% endfor %}</div>
+    {% endif %}
+
+    <main class="content">{% block content %}{% endblock %}</main>
+  </div>
+  <div class="scrim" onclick="document.body.classList.remove('menu-open')"></div>
+</body>
+</html>

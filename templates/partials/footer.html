@@ -1,0 +1,48 @@
+<section class="section-tight dark newsletter">
+  <div class="wrap">
+    <span class="eyebrow center">Le Cercle Bébé Saran</span>
+    <h2 class="h2" style="margin-top:18px">Soyez la première à découvrir<br><em class="gold-text">nos nouvelles pièces</em></h2>
+    <form onsubmit="event.preventDefault(); this.innerHTML='<p style=&quot;padding:16px 0;margin:0&quot;>Merci ! Vous êtes inscrite.</p>'">
+      <label class="sr-only" for="nl">Votre e-mail ou numéro WhatsApp</label>
+      <input id="nl" required placeholder="E-mail ou numéro WhatsApp">
+      <button>S’inscrire</button>
+    </form>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a href="{% url 'shop:home' %}" class="logo"><span class="logo-mark" style="padding-left:0">Bébé Saran</span><span class="logo-sub" style="padding-left:0">Haute Joaillerie · Conakry</span></a>
+        <p style="margin-top:26px;max-width:34ch">L’or et le diamant, choisis avec exigence, pour les grands moments de votre vie.</p>
+      </div>
+      <div>
+        <h4>Collections</h4>
+        <ul>{% for c in nav_categories %}<li><a href="{{ c.get_absolute_url }}">{{ c.name }}</a></li>{% endfor %}</ul>
+      </div>
+      <div>
+        <h4>Découvrir</h4>
+        <ul>
+          <li><a href="{% url 'shop:founder' %}">Saran, la fondatrice</a></li>
+          <li><a href="{% url 'shop:maison' %}">La Maison</a></li>
+          <li><a href="{% url 'shop:guide' %}">Guide de l’or</a></li>
+          <li><a href="{% url 'shop:boutiques' %}">Boutiques &amp; contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="https://wa.me/{{ STORE.whatsapp }}" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li>{{ STORE.phone }}</li>
+          <li>{{ STORE.email }}</li>
+          <li><a href="{{ STORE.instagram }}" target="_blank" rel="noopener">Instagram</a> · <a href="{{ STORE.tiktok }}" target="_blank" rel="noopener">TikTok</a> · <a href="{{ STORE.facebook }}" target="_blank" rel="noopener">Facebook</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© {% now "Y" %} Bijouterie Bébé Saran · Conakry, Guinée · <a href="{% url 'dashboard:overview' %}">Espace gestion</a></span>
+      <div class="pay-icons"><span>Orange Money</span><span>MTN MoMo</span><span>Visa</span><span>En boutique</span></div>
+    </div>
+  </div>
+</footer>

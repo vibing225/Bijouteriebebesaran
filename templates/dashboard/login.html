@@ -1,0 +1,28 @@
+{% load static %}<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Connexion — {{ STORE.name }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+  <link rel="icon" href="{% static 'img/jewels/ring.svg' %}" type="image/svg+xml">
+</head>
+<body class="login-page">
+  <form method="post" class="login-card">
+    {% csrf_token %}
+    <span class="brand-mark">Bébé Saran</span>
+    <h1>Espace <em>gestion</em></h1>
+    <p class="muted">Connectez-vous pour gérer les commandes, les bijoux et les boutiques.</p>
+    {% if form.non_field_errors %}<p class="msg error">Identifiant ou mot de passe incorrect, ou compte sans accès à l’espace gestion.</p>{% endif %}
+    <label>Identifiant<input class="input" name="username" autocomplete="username" required autofocus value="{{ form.username.value|default:'' }}"></label>
+    <label>Mot de passe<input class="input" type="password" name="password" autocomplete="current-password" required></label>
+    <input type="hidden" name="next" value="{{ next }}">
+    <button class="btn gold block">Se connecter</button>
+    <a href="{% url 'shop:home' %}" class="back">← Retour au site</a>
+  </form>
+</body>
+</html>

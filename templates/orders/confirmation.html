@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load shop_extras %}
+
+{% block title %}Commande {{ order.number }} — {{ STORE.name }}{% endblock %}
+
+{% block content %}
+<div class="wrap">
+  <section class="confirm">
+    <div class="seal"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div>
+    <span class="eyebrow center">Commande {{ order.number }}</span>
+    <h1 class="h1" style="margin:18px 0">Merci, <em>{{ order.first_name }}</em></h1>
+    <p class="lead" style="margin:0 auto">
+      {% if payments_enabled %}Votre paiement a bien été reçu.{% else %}Votre commande est enregistrée et <b>en attente de paiement</b>. Une conseillère Bébé Saran vous appellera au {{ order.phone }} pour la confirmer.{% endif %}
+    </p>
+
+    <div class="receipt">
+      {% for item in order.items.all %}
+      <div class="sum-row"><span>{{ item.quantity }} × {{ item.product.name }} <span style="color:var(--muted)">({{ item.product.carat }}K)</span></span><span>{{ item.total|gnf }}</span></div>
+      {% endfor %}
+      <div class="sum-row" style="color:var(--muted)"><span>{{ order.get_delivery_display }}</span><span>Offerte</span></div>
+      <div class="sum-row" style="color:var(--muted)"><span>Paiement choisi</span><span>{{ order.get_payment_method_display }}</span></div>
+      <div class="sum-row total"><span>Total</span><span>{{ order.total|gnf }}</span></div>
+    </div>
+
+    <div class="hero-actions" style="justify-content:center">
+      <a href="{% url 'shop:catalogue' %}" class="btn">Continuer mes achats</a>
+      {% whatsapp_link STORE.whatsapp "Bonjour, je viens de passer la commande "|add:order.number as wa %}
+      <a href="{{ wa }}" target="_blank" rel="noopener" class="btn btn-outline">Nous écrire sur WhatsApp</a>
+    </div>
+  </section>
+</div>
+{% endblock %}

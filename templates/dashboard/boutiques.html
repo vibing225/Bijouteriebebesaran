@@ -1,0 +1,17 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Boutiques{% endblock %}
+{% block heading %}Boutiques{% endblock %}
+{% block actions %}<a href="{% url 'dashboard:boutique_add' %}" class="btn gold">+ Nouvelle boutique</a>{% endblock %}
+
+{% block content %}
+<div class="cards">
+  {% for b in object_list %}
+  <a class="panel card-link" href="{% url 'dashboard:boutique_edit' b.pk %}">
+    <small class="eyebrow">{{ b.district }}</small>
+    <h2>{{ b.name }}</h2>
+    <p class="muted">{{ b.address }}<br>{{ b.hours }}{% if b.phone %}<br>{{ b.phone }}{% endif %}</p>
+    <span class="link">Modifier →</span>
+  </a>
+  {% empty %}<p class="muted">Aucune boutique. Ajoutez la première.</p>{% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% load static %}<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ STORE.name }} — {{ STORE.tagline }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}Bijouterie de luxe à Conakry : or 18, 21, 22 et 24 carats, diamants, parures et alliances. Commandez en ligne ou en boutique.{% endblock %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="icon" href="{% static 'img/jewels/ring.svg' %}" type="image/svg+xml">
+</head>
+<body>
+  <div class="announce">
+    Livraison offerte à Conakry<span>✦</span><span class="opt">Certificat d’authenticité pour chaque pièce</span><span>✦</span><span class="opt">Or 18 · 21 · 22 · 24 carats</span>
+  </div>
+
+  {% include "partials/header.html" %}
+
+  <main>{% block content %}{% endblock %}</main>
+
+  {% include "partials/footer.html" %}
+
+  {% if messages %}
+  <div class="toasts" role="status">
+    {% for message in messages %}
+    <div class="toast"><span>{{ message }}</span><a href="{% url 'cart:detail' %}">Voir le panier</a></div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <script src="{% static 'js/main.js' %}"></script>
+  <script type="importmap">
+    {"imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }}
+  </script>
+  <script type="module" src="{% static 'js/jewel3d.js' %}"></script>
+</body>
+</html>

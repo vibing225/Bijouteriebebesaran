@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}La Maison — {{ STORE.name }}{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Fil d’Ariane"><a href="{% url 'shop:home' %}">Accueil</a><span>/</span>La Maison</nav>
+    <h1 class="h1">La Maison <em>Bébé Saran</em></h1>
+    <p class="lead">Une bijouterie de luxe guinéenne, dédiée à l’or et au diamant.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap story">
+    <div class="story-art reveal">
+      <div class="a1 photo-frame"><img src="{{ MEDIA_URL }}maison/bague-ecrin-bs.jpg" alt="Bague trois diamants posée sur l’écrin Bijouterie Bébé Saran"></div>
+      <div class="a2"><img src="{% static 'img/jewels/bands.svg' %}" alt="" data-render="bands" data-metal="rose" data-carat="18"></div>
+    </div>
+    <div class="reveal" data-delay="1">
+      <span class="eyebrow">Notre histoire</span>
+      <h2 class="h2" style="margin:18px 0 28px">L’exigence, <em>pièce par pièce</em></h2>
+      <p class="lead">Bébé Saran est née d’une conviction : les femmes de Guinée méritent des bijoux à la hauteur de leurs plus grands moments. Nous sélectionnons nous-mêmes chaque pièce, en grande partie à Dubaï, en or 18, 21, 22 et 24 carats.</p>
+      <p class="lead">Mariages, fiançailles, baptêmes, fêtes de Tabaski : depuis nos deux boutiques de Conakry, nous habillons d’or les célébrations des familles guinéennes.</p>
+      <a href="{% url 'shop:founder' %}" class="link" style="margin-top:18px">Rencontrer Saran, la fondatrice →</a>
+    </div>
+  </div>
+</section>
+
+<section class="section dark">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow center">Nos engagements</span>
+      <h2 class="h2">Ce qui nous <em class="gold-text">distingue</em></h2>
+    </div>
+    {% include "partials/services.html" %}
+  </div>
+</section>
+
+<section class="visit">
+  <div class="wrap visit-inner reveal">
+    <h2 class="h3">Prête à trouver <em>votre pièce</em> ?</h2>
+    <div class="visit-actions">
+      <a href="{% url 'shop:catalogue' %}" class="btn btn-gold">Voir les collections <span class="arrow">→</span></a>
+      <a href="{% url 'shop:boutiques' %}" class="btn btn-outline">Boutiques &amp; contact</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

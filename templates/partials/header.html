@@ -1,0 +1,63 @@
+{% with u=request.resolver_match.url_name p=request.path %}
+<header class="header">
+  <div class="wrap header-inner">
+    <div class="header-side">
+      <button class="icon-btn menu-toggle" data-drawer aria-label="Ouvrir le menu">
+        <svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h12"/></svg>
+      </button>
+      <nav class="nav" aria-label="Navigation principale">
+        <a href="{% url 'shop:founder' %}" class="{% if u == 'founder' %}active{% endif %}">Saran</a>
+        <a href="{% url 'shop:maison' %}" class="{% if u == 'maison' %}active{% endif %}">La Maison</a>
+        <a href="{% url 'shop:boutiques' %}" class="{% if u == 'boutiques' %}active{% endif %}">Boutiques</a>
+      </nav>
+    </div>
+
+    <a href="{% url 'shop:home' %}" class="logo" aria-label="{{ STORE.name }} — accueil">
+      <span class="logo-mark">Bébé Saran</span>
+      <span class="logo-sub">Haute Joaillerie</span>
+    </a>
+
+    <div class="header-side end">
+      <div class="header-tools">
+        <button class="icon-btn" data-search aria-label="Rechercher">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        </button>
+        <a class="icon-btn" href="{% url 'cart:detail' %}" aria-label="Panier">
+          <svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          {% if cart|length %}<span class="cart-count">{{ cart|length }}</span>{% endif %}
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="search-panel" id="search-panel">
+    <form class="wrap" action="{% url 'shop:catalogue' %}" method="get" role="search">
+      <label class="sr-only" for="q">Rechercher un bijou</label>
+      <input id="q" name="q" placeholder="Rechercher un bijou, une pierre…" autocomplete="off">
+      <button class="btn">Rechercher</button>
+    </form>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-head">
+    <span class="logo-mark" style="font:500 22px/1 var(--serif);letter-spacing:.26em">BÉBÉ SARAN</span>
+    <button class="icon-btn" data-drawer aria-label="Fermer le menu">
+      <svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
+  </div>
+  <nav class="drawer-nav">
+    <div>
+      <p class="drawer-label">Découvrir</p>
+      <a href="{% url 'shop:founder' %}">Saran, la fondatrice</a>
+      <a href="{% url 'shop:maison' %}">La Maison</a>
+    </div>
+    <div>
+      <p class="drawer-label">Nous trouver</p>
+      <a href="{% url 'shop:boutiques' %}">Boutiques &amp; contact</a>
+      <a href="{% url 'cart:detail' %}">Mon panier</a>
+    </div>
+  </nav>
+  <p class="sub">{{ STORE.phone }} · Conakry, Guinée</p>
+</div>
+{% endwith %}

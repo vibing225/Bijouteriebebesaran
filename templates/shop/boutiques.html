@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Boutiques & contact — {{ STORE.name }}{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Fil d’Ariane"><a href="{% url 'shop:home' %}">Accueil</a><span>/</span>Boutiques &amp; contact</nav>
+    <h1 class="h1">Boutiques &amp; <em>contact</em></h1>
+    <p class="lead">Venez essayer nos pièces sur place, ou écrivez-nous : une conseillère vous répond.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head reveal"><div><span class="eyebrow">Nos adresses</span><h2 class="h2">Deux boutiques <em>à Conakry</em></h2></div></div>
+    {% include "partials/boutiques.html" %}
+  </div>
+</section>
+
+<section class="section soft">
+  <div class="wrap">
+    <div class="section-head reveal"><div><span class="eyebrow">Nous écrire</span><h2 class="h2">Une question, <em>une réservation</em> ?</h2></div></div>
+    <div class="contact-grid">
+      <a class="contact-card primary reveal" href="https://wa.me/{{ STORE.whatsapp }}" target="_blank" rel="noopener">
+        <small>Le plus rapide</small><strong>WhatsApp</strong><span>Photos, vidéos et réservation de pièces</span><em>Écrire maintenant →</em>
+      </a>
+      <a class="contact-card reveal" data-delay="1" href="tel:{{ STORE.phone|cut:' ' }}">
+        <small>Téléphone</small><strong>{{ STORE.phone }}</strong><span>Lun – Sam · 9h30 – 20h00</span>
+      </a>
+      <a class="contact-card reveal" data-delay="2" href="mailto:{{ STORE.email }}">
+        <small>E-mail</small><strong>{{ STORE.email }}</strong><span>Réponse sous 24 h</span>
+      </a>
+    </div>
+    <p class="socials reveal">Suivez-nous :
+      <a href="{{ STORE.instagram }}" target="_blank" rel="noopener">Instagram</a> ·
+      <a href="{{ STORE.tiktok }}" target="_blank" rel="noopener">TikTok</a> ·
+      <a href="{{ STORE.facebook }}" target="_blank" rel="noopener">Facebook</a>
+    </p>
+  </div>
+</section>
+{% endblock %}

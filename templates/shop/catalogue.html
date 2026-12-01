@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% load shop_extras %}
+
+{% block title %}{% if category %}{{ category.name }}{% else %}Collections{% endif %} — {{ STORE.name }}{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Fil d’Ariane"><a href="{% url 'shop:home' %}">Accueil</a><span>/</span>{% if category %}<a href="{% url 'shop:catalogue' %}">Collections</a><span>/</span>{{ category.name }}{% else %}Collections{% endif %}</nav>
+    <h1 class="h1">{% if q %}« {{ q }} »{% elif category %}{{ category.name }}{% else %}Toutes les <em>collections</em>{% endif %}</h1>
+    <p class="lead">{% if category %}{{ category.tagline }}{% else %}Or 18 à 24 carats, diamants et pierres précieuses, sélectionnés pièce par pièce.{% endif %}</p>
+    <div class="cat-tabs">
+      <a href="{% url 'shop:catalogue' %}" class="chip {% if not category %}active{% endif %}">Tout</a>
+      {% for c in nav_categories %}<a href="{{ c.get_absolute_url }}" class="chip {% if category == c %}active{% endif %}">{{ c.name }}</a>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="wrap" style="padding-bottom:120px">
+  <div class="toolbar">
+    <div class="filters">
+      <span class="label">Carat</span>
+      <a href="{% query_replace carat='' %}" class="chip {% if not carat %}active{% endif %}">Tous</a>
+      {% for val, label in carats %}<a href="{% query_replace carat=val %}" class="chip {% if carat == val|stringformat:'s' %}active{% endif %}">{{ val }}K</a>{% endfor %}
+      <span class="label" style="margin-left:14px">Or</span>
+      {% for val, label in metals %}<a href="{% if metal == val %}{% query_replace metal='' %}{% else %}{% query_replace metal=val %}{% endif %}" class="chip {% if metal == val %}active{% endif %}">{{ label|cut:'Or ' }}</a>{% endfor %}
+    </div>
+    <form method="get" style="display:flex;gap:16px;align-items:center">
+      {% if q %}<input type="hidden" name="q" value="{{ q }}">{% endif %}
+      {% if carat %}<input type="hidden" name="carat" value="{{ carat }}">{% endif %}
+      {% if metal %}<input type="hidden" name="metal" value="{{ metal }}">{% endif %}
+      <span class="count">{{ products|length }} pièce{{ products|length|pluralize }}</span>
+      <label class="sr-only" for="tri">Trier</label>
+      <select class="select" name="tri" id="tri" onchange="this.form.submit()">
+        {% for key, label in sorts %}<option value="{{ key }}" {% if sort == key %}selected{% endif %}>{{ label }}</option>{% endfor %}
+      </select>
+    </form>
+  </div>
+
+  {% if products %}
+  <div class="grid">
+    {% for product in products %}{% include "partials/product_card.html" %}{% endfor %}
+  </div>
+  {% else %}
+  <div class="empty">
+    <h2 class="h2">Aucune pièce <em>trouvée</em></h2>
+    <p class="lead" style="margin:0 auto 30px">Essayez un autre filtre, ou demandez-nous directement : nous recevons de nouveaux arrivages chaque mois.</p>
+    <a href="{% url 'shop:catalogue' %}" class="btn btn-outline">Voir toute la collection</a>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

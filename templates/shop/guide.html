@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block title %}Guide de l’or — {{ STORE.name }}{% endblock %}
+{% block description %}Carats, couleurs d’or, taille de bague, entretien : tout pour bien choisir votre bijou.{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Fil d’Ariane"><a href="{% url 'shop:home' %}">Accueil</a><span>/</span>Guide de l’or</nav>
+    <h1 class="h1">Guide de <em>l’or</em></h1>
+    <p class="lead">Tout ce qu’il faut savoir pour choisir, porter et garder vos bijoux.</p>
+    <nav class="cat-tabs" aria-label="Sommaire">
+      <a class="chip" href="#carats">Les carats</a>
+      <a class="chip" href="#couleurs">Les couleurs</a>
+      <a class="chip" href="#taille">Taille de bague</a>
+      <a class="chip" href="#entretien">Entretien</a>
+      <a class="chip" href="#questions">Questions</a>
+    </nav>
+  </div>
+</section>
+
+<!-- Carats -->
+<section class="section" id="carats">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div><span class="eyebrow">01 · Le titre</span><h2 class="h2">Choisir ses <em>carats</em></h2></div>
+      <p class="lead" style="margin:0">Plus le carat est élevé, plus l’or est pur — et plus sa couleur est chaude.</p>
+    </div>
+    <div class="carats">
+      <a class="carat reveal" href="{% url 'shop:catalogue' %}?carat=18"><b>18<sup>K</sup></b><p>75 % d’or. Solide et lumineux, idéal pour les diamants et le quotidien.</p></a>
+      <a class="carat reveal" data-delay="1" href="{% url 'shop:catalogue' %}?carat=21"><b>21<sup>K</sup></b><p>87,5 % d’or. La teinte chaude prisée des grandes cérémonies.</p></a>
+      <a class="carat reveal" data-delay="2" href="{% url 'shop:catalogue' %}?carat=22"><b>22<sup>K</sup></b><p>91,6 % d’or. Le choix des parures de mariage traditionnelles.</p></a>
+      <a class="carat reveal" data-delay="3" href="{% url 'shop:catalogue' %}?carat=24"><b>24<sup>K</sup></b><p>99,9 % d’or pur. Une valeur sûre, à transmettre.</p></a>
+    </div>
+  </div>
+</section>
+
+<!-- Couleurs -->
+<section class="section soft" id="couleurs">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div><span class="eyebrow">02 · La couleur</span><h2 class="h2">Trois <em>ors</em></h2></div>
+    </div>
+    <div class="metals">
+      {% load static %}
+      <a class="metal reveal" href="{% url 'shop:catalogue' %}?metal=yellow">
+        <div class="frame tone-yellow"><img src="{% static 'img/jewels/ring.svg' %}" alt="" data-render="ring" data-metal="yellow" data-carat="22"></div>
+        <h3>Or jaune</h3><p>Le classique chaleureux, qui sublime les peaux mates et les grandes occasions.</p>
+      </a>
+      <a class="metal reveal" data-delay="1" href="{% url 'shop:catalogue' %}?metal=white">
+        <div class="frame tone-white"><img src="{% static 'img/jewels/ring.svg' %}" alt="" data-render="ring" data-metal="white" data-carat="18"></div>
+        <h3>Or blanc</h3><p>Moderne et lumineux, il fait ressortir l’éclat des diamants.</p>
+      </a>
+      <a class="metal reveal" data-delay="2" href="{% url 'shop:catalogue' %}?metal=rose">
+        <div class="frame tone-rose"><img src="{% static 'img/jewels/ring.svg' %}" alt="" data-render="ring" data-metal="rose" data-carat="18"></div>
+        <h3>Or rose</h3><p>Doux et romantique, parfait pour les bagues de fiançailles.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Taille -->
+<section class="section" id="taille">
+  <div class="wrap guide-split">
+    <div class="reveal">
+      <span class="eyebrow">03 · La taille</span>
+      <h2 class="h2" style="margin:18px 0 24px">Trouver sa <em>taille de bague</em></h2>
+      <ol class="steps">
+        <li>Entourez la base du doigt avec un fil ou une bande de papier.</li>
+        <li>Marquez le point de rencontre, puis mesurez la longueur en millimètres.</li>
+        <li>Ce nombre est votre taille : un tour de 54 mm correspond à la taille 54.</li>
+      </ol>
+      <p class="lead">Un doute ? Passez en boutique : la mesure est offerte, et nous ajustons la plupart des bagues.</p>
+    </div>
+    <table class="size-table reveal" data-delay="1">
+      <thead><tr><th>Tour de doigt</th><th>Taille</th><th>Diamètre</th></tr></thead>
+      <tbody>
+        <tr><td>48 mm</td><td>48</td><td>15,3 mm</td></tr>
+        <tr><td>50 mm</td><td>50</td><td>15,9 mm</td></tr>
+        <tr><td>52 mm</td><td>52</td><td>16,6 mm</td></tr>
+        <tr><td>54 mm</td><td>54</td><td>17,2 mm</td></tr>
+        <tr><td>56 mm</td><td>56</td><td>17,8 mm</td></tr>
+        <tr><td>58 mm</td><td>58</td><td>18,5 mm</td></tr>
+        <tr><td>60 mm</td><td>60</td><td>19,1 mm</td></tr>
+        <tr><td>62 mm</td><td>62</td><td>19,7 mm</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- Entretien -->
+<section class="section dark" id="entretien">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow center">04 · L’entretien</span>
+      <h2 class="h2">Garder tout son <em class="gold-text">éclat</em></h2>
+    </div>
+    <div class="pillars on-dark">
+      <div class="pillar reveal"><span>01</span><h3>Rangez séparément</h3><p>Chaque bijou dans son écrin : l’or est tendre et se raye au contact des pierres.</p></div>
+      <div class="pillar reveal" data-delay="1"><span>02</span><h3>Évitez les produits</h3><p>Parfum, crème et chlore ternissent l’or. Mettez vos bijoux en dernier.</p></div>
+      <div class="pillar reveal" data-delay="2"><span>03</span><h3>Nettoyage offert</h3><p>Eau tiède savonneuse et brosse douce, ou nettoyage gratuit en boutique.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Questions -->
+<section class="section" id="questions">
+  <div class="wrap" style="max-width:860px">
+    <div class="section-head center reveal">
+      <span class="eyebrow center">05 · Questions fréquentes</span>
+      <h2 class="h2">Commander <em>en confiance</em></h2>
+    </div>
+    <div class="accordion reveal">
+      <details open><summary>Mes bijoux sont-ils certifiés ?</summary><p>Oui. Chaque pièce est livrée avec un certificat indiquant le titre de l’or, le poids et les pierres.</p></details>
+      <details><summary>Comment se passe la livraison ?</summary><p>Livraison offerte et sécurisée à Conakry sous 48 h, ou retrait gratuit dans l’une de nos deux boutiques. Pour l’intérieur du pays, contactez-nous.</p></details>
+      <details><summary>Quels moyens de paiement acceptez-vous ?</summary><p>Orange Money, MTN Mobile Money, carte bancaire ou paiement en boutique. Facilités possibles pour les parures de mariage.</p></details>
+      <details><summary>Puis-je faire graver mon bijou ?</summary><p>Oui : prénoms, dates ou initiales sur les alliances et les bagues. Demandez-nous sur WhatsApp.</p></details>
+    </div>
+    <p style="text-align:center;margin-top:40px"><a href="{% url 'shop:boutiques' %}" class="link">Une autre question ? Contactez-nous →</a></p>
+  </div>
+</section>
+{% endblock %}

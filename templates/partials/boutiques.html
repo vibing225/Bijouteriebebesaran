@@ -1,0 +1,19 @@
+<div class="boutiques">
+  {% for b in boutiques %}
+  <article class="boutique reveal" data-delay="{{ forloop.counter0 }}">
+    <span class="district">{{ b.district }}</span>
+    <h3>{{ b.name }}</h3>
+    <ul>
+      <li>{{ b.address }}</li>
+      <li>{{ b.hours }}</li>
+      {% if b.phone %}<li>{{ b.phone }}</li>{% endif %}
+    </ul>
+    <div style="display:flex;gap:24px;flex-wrap:wrap">
+      <a class="link" href="{{ b.map_url|default:'https://maps.google.com/?q=Conakry' }}" target="_blank" rel="noopener">Itinéraire →</a>
+      <a class="link" href="https://wa.me/{{ STORE.whatsapp }}" target="_blank" rel="noopener">Prendre rendez-vous →</a>
+    </div>
+  </article>
+  {% empty %}
+  <p class="lead">Les adresses des boutiques arrivent bientôt.</p>
+  {% endfor %}
+</div>

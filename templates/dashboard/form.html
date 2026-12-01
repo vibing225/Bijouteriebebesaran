@@ -1,0 +1,38 @@
+{% extends "dashboard/base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block crumbs %}{% if back_url %}<a href="{{ back_url }}" class="crumb">← Retour</a>{% endif %}{% endblock %}
+{% block heading %}{{ title }}{% endblock %}
+{% block actions %}{% if view_url %}<a href="{{ view_url }}" target="_blank" rel="noopener" class="btn ghost">Voir la page</a>{% endif %}{% endblock %}
+
+{% block content %}
+<form method="post" enctype="multipart/form-data" class="panel form">
+  {% csrf_token %}
+  {% if form.non_field_errors %}<p class="msg error">{{ form.non_field_errors|join:" " }}</p>{% endif %}
+  <div class="fields">
+    {% for field in form %}
+    <div class="field {% if field.field.widget.input_type == 'checkbox' %}check-row{% endif %} {% if field.field.widget.attrs.rows %}full{% endif %} {% if field.errors %}has-error{% endif %}">
+      {% if field.field.widget.input_type == 'checkbox' %}
+        <label>{{ field }} {{ field.label }}</label>
+      {% else %}
+        <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} <span class="req">*</span>{% endif %}</label>
+        {% if field.field.widget.input_type == 'file' and field.value %}<img class="preview" src="{{ field.value.url }}" alt="">{% endif %}
+        {{ field }}
+      {% endif %}
+      {% if field.help_text %}<small class="muted">{{ field.help_text }}</small>{% endif %}
+      {% for e in field.errors %}<small class="error">{{ e }}</small>{% endfor %}
+    </div>
+    {% endfor %}
+  </div>
+  <div class="form-actions">
+    <button class="btn gold">Enregistrer</button>
+    {% if back_url %}<a href="{{ back_url }}" class="btn ghost">Annuler</a>{% endif %}
+  </div>
+</form>
+
+{% if can_delete %}
+<form method="post" action="{{ delete_url }}" class="danger-zone" onsubmit="return confirm('Supprimer définitivement cet élément ?')">
+  {% csrf_token %}
+  <button class="btn danger">Supprimer</button>
+</form>
+{% endif %}
+{% endblock %}

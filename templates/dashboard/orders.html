@@ -1,0 +1,38 @@
+{% extends "dashboard/base.html" %}
+{% load shop_extras %}
+{% block title %}Commandes{% endblock %}
+{% block heading %}Commandes{% endblock %}
+
+{% block content %}
+<div class="toolbar">
+  <nav class="chips">
+    <a href="?" class="chip {% if not current %}on{% endif %}">Toutes</a>
+    {% for k, v in statuses %}<a href="?statut={{ k }}" class="chip {% if current == k %}on{% endif %}">{{ v }}</a>{% endfor %}
+  </nav>
+  <form class="search">
+    {% if current %}<input type="hidden" name="statut" value="{{ current }}">{% endif %}
+    <input class="input" name="q" value="{{ q }}" placeholder="N°, nom ou téléphone…">
+  </form>
+</div>
+
+<div class="panel flush">
+  <table class="table">
+    <thead><tr><th>Commande</th><th>Cliente</th><th>Livraison</th><th>Paiement</th><th>Statut</th><th class="num">Total</th></tr></thead>
+    <tbody>
+      {% for o in object_list %}
+      <tr onclick="location='{% url 'dashboard:order' o.pk %}'">
+        <td><b>{{ o.number }}</b><br><small class="muted">{{ o.created|date:"j M Y · H:i" }}</small></td>
+        <td>{{ o.first_name }} {{ o.last_name }}<br><small class="muted">{{ o.phone }}</small></td>
+        <td>{{ o.get_delivery_display }}</td>
+        <td>{{ o.get_payment_method_display }}{% if o.paid %} <span class="tag delivered">Payée</span>{% endif %}</td>
+        <td><span class="tag {{ o.status }}">{{ o.get_status_display }}</span></td>
+        <td class="num"><b>{{ o.total|gnf }}</b></td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="6" class="empty">Aucune commande{% if current or q %} pour ce filtre{% endif %}.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% include "dashboard/_pagination.html" %}
+{% endblock %}

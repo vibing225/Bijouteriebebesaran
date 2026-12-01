@@ -1,0 +1,23 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Catégories{% endblock %}
+{% block heading %}Catégories{% endblock %}
+{% block actions %}<a href="{% url 'dashboard:category_add' %}" class="btn gold">+ Nouvelle catégorie</a>{% endblock %}
+
+{% block content %}
+<div class="panel flush">
+  <table class="table">
+    <thead><tr><th></th><th>Catégorie</th><th>Accroche</th><th class="num">Bijoux</th><th class="num">Ordre</th></tr></thead>
+    <tbody>
+      {% for c in object_list %}
+      <tr onclick="location='{% url 'dashboard:category_edit' c.pk %}'">
+        <td class="thumb"><img src="{{ c.image_url }}" alt=""></td>
+        <td><b>{{ c.name }}</b></td>
+        <td class="muted">{{ c.tagline }}</td>
+        <td class="num">{{ c.n }}</td>
+        <td class="num">{{ c.order }}</td>
+      </tr>
+      {% empty %}<tr><td colspan="5" class="empty">Aucune catégorie.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

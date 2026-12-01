@@ -1,0 +1,19 @@
+{
+  "name": "bebe-saran-video",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Vidéo de présentation de la plateforme Bébé Saran (Remotion)",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts BebeSaran out/bebe-saran-presentation.mp4 --codec=h264 --crf=18",
+    "capture": "node scripts/capture.mjs",
+    "sfx": "python scripts/sfx.py"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.548",
+    "@remotion/google-fonts": "^4.0.548",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.548"
+  }
+}

@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% load shop_extras %}
+
+{% block title %}Commande — {{ STORE.name }}{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="crumbs"><a href="{% url 'cart:detail' %}">Panier</a><span>/</span>Commande</nav>
+    <h1 class="h1">Finaliser la <em>commande</em></h1>
+  </div>
+</section>
+
+<div class="wrap">
+  <form method="post" class="cart-layout" novalidate>
+    {% csrf_token %}
+    <div>
+      {% if not PAYMENTS_ENABLED %}
+      <div class="notice"><span>✦</span><div><b>Version de démonstration.</b> Le paiement en ligne n’est pas encore activé : votre commande sera enregistrée « en attente de paiement » et une conseillère vous contactera.</div></div>
+      {% endif %}
+
+      <div class="form-section">
+        <h2><small>01</small>Vos coordonnées</h2>
+        <div class="fields">
+          {% for field in form %}{% if field.name in "first_name last_name phone email" %}
+          <div class="field">
+            <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} *{% endif %}</label>
+            {{ field }}{{ field.errors }}
+          </div>
+          {% endif %}{% endfor %}
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h2><small>02</small>Livraison</h2>
+        <div class="choices">
+          {% for radio in form.delivery %}
+          <label class="choice">{{ radio.tag }}<span><b>{{ radio.choice_label }}</b><small>{% if radio.data.value == 'pickup' %}Kaloum ou Ratoma · gratuit{% else %}Sous 48 h · offerte{% endif %}</small></span></label>
+          {% endfor %}
+        </div>
+        <div class="fields">
+          <div class="field" data-address>
+            <label for="{{ form.district.id_for_label }}">{{ form.district.label }}</label>{{ form.district }}{{ form.district.errors }}
+          </div>
+          <div class="field" data-address>
+            <label for="{{ form.address.id_for_label }}">{{ form.address.label }} *</label>{{ form.address }}{{ form.address.errors }}
+          </div>
+          <div class="field full">
+            <label for="{{ form.note.id_for_label }}">{{ form.note.label }}</label>{{ form.note }}
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h2><small>03</small>Paiement</h2>
+        <div class="choices">
+          {% for radio in form.payment_method %}
+          <label class="choice">{{ radio.tag }}<span>
+            <b>{{ radio.choice_label }}</b>
+            <small>{% if radio.data.value == 'boutique' %}Réglez au retrait de votre bijou{% elif radio.data.value == 'card' %}Visa · Mastercard{% else %}Paiement mobile sécurisé{% endif %}</small>
+            {% if not PAYMENTS_ENABLED and radio.data.value != 'boutique' %}<em class="soon">Bientôt</em>{% endif %}
+          </span></label>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <aside class="summary">
+      <h2>Votre commande</h2>
+      {% for item in cart %}
+      <div class="mini-line">
+        <span class="tone-{{ item.product.tone }}"><span class="card-media"><img src="{{ item.product.image_url }}" alt="" {% if item.product.image %}class="photo"{% endif %} {% if not item.product.image %}data-render="{{ item.product.art }}" data-metal="{{ item.product.metal }}" data-carat="{{ item.product.carat }}"{% endif %}></span></span>
+        <div><div style="font:400 18px/1.2 var(--serif)">{{ item.product.name }}</div><div class="q">Quantité : {{ item.quantity }}</div></div>
+        <div>{{ item.total|gnf }}</div>
+      </div>
+      {% endfor %}
+      <div class="sum-row" style="margin-top:12px"><span>Livraison</span><span>Offerte</span></div>
+      <div class="sum-row total"><span>Total</span><span>{{ cart.total|gnf }}</span></div>
+      <button class="btn btn-gold btn-block">Confirmer la commande <span class="arrow">→</span></button>
+      <p class="note">En confirmant, vous acceptez nos conditions de vente.</p>
+    </aside>
+  </form>
+</div>
+{% endblock %}

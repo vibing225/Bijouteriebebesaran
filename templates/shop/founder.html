@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}{{ founder.name }}, la fondatrice — {{ STORE.name }}{% endblock %}
+{% block description %}{{ founder.intro|truncatechars:150 }}{% endblock %}
+
+{% block content %}
+<!-- Portrait -->
+<section class="founder-hero">
+  <div class="wrap founder-grid">
+    <div class="founder-portrait reveal">
+      {% if founder.portrait %}
+      <img src="{{ founder.portrait.url }}" alt="Portrait de {{ founder.name }}">
+      {% else %}
+      <span class="monogram" aria-hidden="true">{{ founder.name|first }}</span>
+      {% endif %}
+    </div>
+    <div class="founder-intro reveal" data-delay="1">
+      <nav class="crumbs" style="justify-content:flex-start" aria-label="Fil d’Ariane"><a href="{% url 'shop:home' %}">Accueil</a><span>/</span>La fondatrice</nav>
+      <h1 class="display" style="margin:24px 0 10px">{{ founder.name }}</h1>
+      <p class="founder-role">{{ founder.role }}</p>
+      <p class="lead">{{ founder.intro }}</p>
+      <p class="signature">{{ founder.name }}</p>
+    </div>
+  </div>
+</section>
+
+<!-- Citation -->
+<section class="section-tight dark">
+  <div class="wrap" style="max-width:980px;text-align:center">
+    <p class="quote reveal">« {{ founder.quote }} »</p>
+  </div>
+</section>
+
+<!-- Histoire -->
+<section class="section">
+  <div class="wrap founder-story">
+    <div class="reveal">
+      <span class="eyebrow">Son histoire</span>
+      <h2 class="h2" style="margin-top:18px">Un parcours <em>fait de courage</em></h2>
+    </div>
+    <div class="founder-text reveal" data-delay="1">
+      {% for p in founder.paragraphs %}<p>{{ p }}</p>{% endfor %}
+      {% if founder.instagram %}<a class="link" href="{{ founder.instagram }}" target="_blank" rel="noopener">Suivre {{ founder.name }} sur Instagram →</a>{% endif %}
+    </div>
+  </div>
+</section>
+
+{% if founder.photo_2 or founder.photo_3 %}
+<section class="section-tight">
+  <div class="wrap founder-gallery">
+    {% if founder.photo_2 %}<img src="{{ founder.photo_2.url }}" alt="" class="reveal">{% endif %}
+    {% if founder.photo_3 %}<img src="{{ founder.photo_3.url }}" alt="" class="reveal" data-delay="1">{% endif %}
+  </div>
+</section>
+{% endif %}
+
+<!-- Ce qui la guide -->
+<section class="section soft">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow center">Ses valeurs</span>
+      <h2 class="h2">Ce qui <em>la guide</em></h2>
+    </div>
+    <div class="pillars">
+      <div class="pillar reveal"><span>01</span><h3>La persévérance</h3><p>Avancer malgré les doutes, et faire de chaque obstacle une étape.</p></div>
+      <div class="pillar reveal" data-delay="1"><span>02</span><h3>L’exigence</h3><p>Ne rien laisser au hasard : chaque pièce doit être à la hauteur de la confiance reçue.</p></div>
+      <div class="pillar reveal" data-delay="2"><span>03</span><h3>La transmission</h3><p>Ouvrir la voie aux jeunes femmes qui, à leur tour, oseront entreprendre.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Sa sélection -->
+{% if selection %}
+<section class="section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div><span class="eyebrow">Ses coups de cœur</span><h2 class="h2">La sélection <em>de {{ founder.name }}</em></h2></div>
+      <a href="{% url 'shop:catalogue' %}" class="link">Toutes les collections →</a>
+    </div>
+    <div class="grid">{% for product in selection %}{% include "partials/product_card.html" %}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

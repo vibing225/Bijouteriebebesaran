@@ -1,0 +1,54 @@
+{% extends "dashboard/base.html" %}
+{% load shop_extras %}
+{% block title %}Commande {{ object.number }}{% endblock %}
+{% block crumbs %}<a href="{% url 'dashboard:orders' %}" class="crumb">← Commandes</a>{% endblock %}
+{% block heading %}Commande {{ object.number }}{% endblock %}
+{% block actions %}
+{% whatsapp_link object.phone|cut:" "|cut:"+" "Bonjour "|add:object.first_name|add:", c’est la Maison Bébé Saran au sujet de votre commande "|add:object.number|add:"." as wa %}
+<a href="{{ wa }}" target="_blank" rel="noopener" class="btn">Écrire sur WhatsApp</a>
+{% endblock %}
+
+{% block content %}
+<section class="grid-2 wide-left">
+  <div class="panel">
+    <div class="panel-head"><h2>Articles</h2><span class="muted">{{ object.created|date:"j F Y · H:i" }}</span></div>
+    <table class="table">
+      <thead><tr><th>Bijou</th><th class="num">Prix</th><th class="num">Qté</th><th class="num">Total</th></tr></thead>
+      <tbody>
+        {% for item in object.items.all %}
+        <tr>
+          <td><a href="{% url 'dashboard:product_edit' item.product.pk %}"><b>{{ item.product.name }}</b></a><br><small class="muted">{{ item.product.reference }} · {{ item.product.carat }}K</small></td>
+          <td class="num">{{ item.price|gnf }}</td>
+          <td class="num">{{ item.quantity }}</td>
+          <td class="num"><b>{{ item.total|gnf }}</b></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+      <tfoot><tr><td colspan="3">Total</td><td class="num"><b>{{ object.total|gnf }}</b></td></tr></tfoot>
+    </table>
+  </div>
+
+  <div class="stack">
+    <form method="post" class="panel">
+      {% csrf_token %}
+      <div class="panel-head"><h2>Suivi</h2><span class="tag {{ object.status }}">{{ object.get_status_display }}</span></div>
+      <label class="field">Statut{{ form.status }}</label>
+      <label class="field check-row">{{ form.paid }} Paiement reçu</label>
+      <button class="btn gold block">Enregistrer</button>
+    </form>
+
+    <div class="panel">
+      <div class="panel-head"><h2>Cliente</h2></div>
+      <dl class="facts">
+        <div><dt>Nom</dt><dd>{{ object.first_name }} {{ object.last_name }}</dd></div>
+        <div><dt>Téléphone</dt><dd><a href="tel:{{ object.phone|cut:' ' }}">{{ object.phone }}</a></dd></div>
+        {% if object.email %}<div><dt>E-mail</dt><dd>{{ object.email }}</dd></div>{% endif %}
+        <div><dt>Livraison</dt><dd>{{ object.get_delivery_display }}</dd></div>
+        {% if object.address %}<div><dt>Adresse</dt><dd>{{ object.address }}{% if object.district %}, {{ object.district }}{% endif %}</dd></div>{% endif %}
+        <div><dt>Paiement</dt><dd>{{ object.get_payment_method_display }}</dd></div>
+        {% if object.note %}<div><dt>Message</dt><dd>{{ object.note|linebreaksbr }}</dd></div>{% endif %}
+      </dl>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,79 @@
+{% extends "dashboard/base.html" %}
+{% load shop_extras %}
+{% block title %}Vue d’ensemble{% endblock %}
+{% block heading %}Bonjour{% if request.user.first_name %} {{ request.user.first_name }}{% endif %}{% endblock %}
+{% block actions %}<a href="{% url 'dashboard:product_add' %}" class="btn gold">+ Nouveau bijou</a>{% endblock %}
+
+{% block content %}
+<section class="kpis">
+  <div class="kpi accent">
+    <small>Ventes du mois</small>
+    <strong>{{ month_revenue|gnf }}</strong>
+    <span>{{ month_orders }} commande{{ month_orders|pluralize }} confirmée{{ month_orders|pluralize }}</span>
+  </div>
+  <a class="kpi" href="{% url 'dashboard:orders' %}?statut=pending_payment">
+    <small>À traiter</small>
+    <strong>{{ to_process }}</strong>
+    <span>En attente ou confirmées</span>
+  </a>
+  <a class="kpi" href="{% url 'dashboard:products' %}">
+    <small>Bijoux en vente</small>
+    <strong>{{ products_live }}</strong>
+    <span>Visibles sur le site</span>
+  </a>
+  <a class="kpi {% if low_stock %}warn{% endif %}" href="{% url 'dashboard:products' %}?stock=bas">
+    <small>Stock bas</small>
+    <strong>{{ low_stock|length }}</strong>
+    <span>1 pièce ou moins</span>
+  </a>
+</section>
+
+<section class="grid-2">
+  <div class="panel">
+    <div class="panel-head"><h2>Ventes · 14 derniers jours</h2></div>
+    <div class="bars" role="img" aria-label="Ventes par jour sur 14 jours">
+      {% for d in days %}
+      <div class="bar" title="{{ d.day|date:'D j M' }} : {{ d.total|gnf }}"><span style="height:{{ d.pct }}%"></span><em>{{ d.day|date:'j' }}</em></div>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><h2>Commandes par statut</h2></div>
+    <ul class="status-list">
+      {% for s in by_status %}
+      <li><a href="{% url 'dashboard:orders' %}?statut={{ s.status }}"><span class="tag {{ s.status }}">{% for k, v in status_labels.items %}{% if k == s.status %}{{ v }}{% endif %}{% endfor %}</span><b>{{ s.n }}</b></a></li>
+      {% empty %}<li class="muted">Aucune commande pour le moment.</li>{% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="grid-2">
+  <div class="panel">
+    <div class="panel-head"><h2>Dernières commandes</h2><a href="{% url 'dashboard:orders' %}" class="link">Tout voir →</a></div>
+    <table class="table">
+      <tbody>
+        {% for o in recent %}
+        <tr onclick="location='{% url 'dashboard:order' o.pk %}'">
+          <td><b>{{ o.number }}</b><br><small class="muted">{{ o.first_name }} {{ o.last_name }}</small></td>
+          <td><span class="tag {{ o.status }}">{{ o.get_status_display }}</span></td>
+          <td class="num">{{ o.total|gnf }}</td>
+        </tr>
+        {% empty %}<tr><td class="muted">Aucune commande pour le moment.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><h2>Stock à surveiller</h2><a href="{% url 'dashboard:products' %}?stock=bas" class="link">Tout voir →</a></div>
+    <table class="table">
+      <tbody>
+        {% for p in low_stock %}
+        <tr onclick="location='{% url 'dashboard:product_edit' p.pk %}'">
+          <td><b>{{ p.name }}</b><br><small class="muted">{{ p.category }} · {{ p.reference }}</small></td>
+          <td class="num"><span class="tag {% if p.stock == 0 %}cancelled{% else %}pending_payment{% endif %}">{{ p.stock }} en stock</span></td>
+        </tr>
+        {% empty %}<tr><td class="muted">Tous les bijoux ont du stock.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
